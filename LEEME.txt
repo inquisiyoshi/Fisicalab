@@ -1,0 +1,27 @@
+FÍSICALAB — PAQUETE PWA
+
+Archivos:
+- index.html: calculadora original preparada para PWA.
+- manifest.json: nombre, iconos y comportamiento de instalación.
+- service-worker.js: caché para abrir la aplicación sin conexión después de la primera carga.
+- icons/: iconos de la aplicación.
+
+IMPORTANTE:
+Una PWA necesita servirse desde HTTPS (o localhost para pruebas).
+No basta con abrir index.html directamente desde el administrador de archivos.
+
+PUBLICACIÓN SENCILLA CON GITHUB PAGES:
+1. Crea una cuenta en https://github.com/ si no tienes una.
+2. Crea un repositorio público llamado fisicalab.
+3. Sube TODOS los archivos y carpetas de este paquete, conservando la estructura.
+4. En el repositorio abre Settings > Pages.
+5. En "Build and deployment", selecciona "Deploy from a branch".
+6. Elige la rama main y la carpeta /(root), y guarda.
+7. Espera a que GitHub Pages genere una dirección HTTPS.
+8. Abre esa dirección en Chrome en tu Android.
+9. Menú ⋮ > "Instalar aplicación" o "Agregar a pantalla principal".
+
+PRUEBA:
+- Abre primero la URL publicada con internet.
+- Después activa modo avión y vuelve a abrir FísicaLab.
+- Si acabas de actualizar archivos, puede tardar un momento en tomar la nueva versión.

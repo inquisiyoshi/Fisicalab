@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FísicaLab — Calculadora de magnitudes físicas</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a2e;--panel2:#18233b;--line:#2a3856;--text:#edf3ff;--muted:#9eacc7;--cyan:#57d7e8;--violet:#9c8cff;--green:#70e0b0;--orange:#ffbd70;--shadow:0 18px 50px #0005}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1b2c50 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Segoe UI,Arial,sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer}.app{max-width:1180px;margin:auto;padding:28px 22px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;color:#071322;font-size:25px;font-weight:900;box-shadow:0 8px 25px #57d7e844}.brand h1{font-size:21px;margin:0;letter-spacing:.2px}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.top-pill{border:1px solid var(--line);border-radius:30px;padding:8px 13px;color:var(--muted);font-size:12px}
+.hero{display:grid;grid-template-columns:1.4fr .8fr;gap:18px;margin-bottom:22px}.hero-main,.hero-side,.workspace,.info-card{background:linear-gradient(145deg,#17233b,#111a2d);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}.hero-main{padding:27px}.eyebrow{color:var(--cyan);text-transform:uppercase;letter-spacing:2px;font-size:10px;font-weight:800}.hero h2{font-size:clamp(25px,4vw,38px);line-height:1.1;margin:10px 0}.hero p{color:var(--muted);max-width:620px;margin:0}.hero-side{padding:22px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(145deg,#20244a,#151c34)}.metric{font-size:30px;font-weight:800;color:var(--green)}.hero-side small{color:var(--muted)}
+.layout{display:grid;grid-template-columns:250px 1fr;gap:18px}.sidebar{display:flex;flex-direction:column;gap:8px}.nav-label{font-size:10px;letter-spacing:1.7px;color:var(--muted);font-weight:800;margin:8px 10px}.nav-btn{display:flex;align-items:center;gap:12px;padding:13px 14px;border:1px solid transparent;border-radius:13px;background:transparent;color:#bdc9df;text-align:left;transition:.2s}.nav-btn:hover{background:#ffffff0a;border-color:var(--line)}.nav-btn.active{background:linear-gradient(100deg,#23445a,#29264f);border-color:#45617f;color:white}.nav-icon{font-size:19px;width:24px;text-align:center}.nav-btn span:last-child{font-weight:650}
+.workspace{padding:24px;min-width:0}.work-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:20px}.work-head h3{font-size:22px;margin:0}.work-head p{color:var(--muted);margin:4px 0 0;font-size:13px}.tag{font-size:11px;border:1px solid #42617a;color:var(--cyan);border-radius:20px;padding:6px 10px;white-space:nowrap}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{background:#0e1729;border:1px solid var(--line);border-radius:14px;padding:13px}.field label{display:block;color:#c3cee2;font-size:12px;margin-bottom:8px;font-weight:650}.input-row{display:flex;gap:7px}.field input,.field select,.convert-row input,.convert-row select{width:100%;min-width:0;background:#18243a;border:1px solid #344460;border-radius:9px;color:white;padding:11px 10px;outline:none}.field input:focus,.field select:focus,.convert-row input:focus,.convert-row select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #57d7e81c}.field select{max-width:105px}.field input::placeholder{color:#71809b}
+.actions{display:flex;gap:10px;margin-top:17px;flex-wrap:wrap}.primary,.secondary{border:0;border-radius:11px;padding:11px 17px;font-weight:750}.primary{background:linear-gradient(100deg,var(--cyan),#9b9aff);color:#071322}.secondary{background:#202d45;color:#dce7fa;border:1px solid var(--line)}.primary:hover{filter:brightness(1.08);transform:translateY(-1px)}.result{margin-top:20px;border:1px solid #39715f;background:linear-gradient(110deg,#14372f,#142b35);border-radius:16px;padding:18px;display:none}.result.show{display:block;animation:pop .25s ease}@keyframes pop{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}.result-label{font-size:11px;text-transform:uppercase;letter-spacing:1.4px;color:#9ce7c8}.result-value{font-size:clamp(25px,4vw,36px);font-weight:850;color:#a5f3d0;margin:4px 0}.result-detail{font-size:12px;color:#c1d8d1}.formula{margin-top:14px;padding:13px;background:#0c1725;border:1px dashed #3b5268;border-radius:12px;color:#b8c9e4;font-family:ui-monospace,monospace;font-size:13px}.formula strong{color:var(--orange);font-family:inherit}
+.hint{font-size:12px;color:var(--muted);margin-top:13px}.info-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.info-card{padding:15px;box-shadow:none;background:#111b2e}.info-card b{display:block;font-size:12px;margin-bottom:4px}.info-card span{font-size:12px;color:var(--muted)}
+.converter{display:none}.converter.active{display:block}.calc-panel{display:block}.calc-panel.hidden{display:none}
+.convert-row{display:grid;grid-template-columns:1fr 120px;gap:10px;margin:14px 0}.convert-output{background:#102b32;border:1px solid #32636a;border-radius:13px;padding:17px;margin-top:14px}.convert-output small{color:#9fc9ce}.convert-output div{font-size:27px;font-weight:800;color:var(--green);overflow-wrap:anywhere}
+.history{margin-top:20px}.history-head{display:flex;justify-content:space-between;align-items:center}.history-head h4{margin:0;font-size:14px}.history-list{display:flex;flex-direction:column;gap:7px;margin-top:10px}.history-item{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;background:#0e1729;border:1px solid var(--line);border-radius:10px;font-size:12px;color:#bdc9df}.history-item span:last-child{color:var(--green);text-align:right}
+footer{text-align:center;color:#71809b;font-size:11px;margin-top:25px}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.layout{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:repeat(3,1fr)}.nav-label{grid-column:1/-1}.nav-btn{justify-content:center;padding:10px 5px;flex-direction:column;gap:4px;font-size:11px}.nav-icon{font-size:17px}.workspace{padding:18px}}
+@media(max-width:480px){.app{padding:18px 12px 40px}.top-pill{display:none}.calc-grid,.info-row{grid-template-columns:1fr}.work-head{display:block}.tag{display:inline-block;margin-top:10px}.field select{max-width:115px}.hero-main{padding:21px}}
+</style>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b1020">
+<meta name="description" content="FísicaLab: calculadora interactiva de magnitudes físicas y conversor de unidades.">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="logo">ƒ</div><div><h1>FísicaLab</h1><p>Calculadora de magnitudes físicas</p></div></div><div class="top-pill">LABORATORIO INTERACTIVO · SI</div></header>
+<section class="hero">
+ <div class="hero-main"><div class="eyebrow">Aprende · calcula · comprende</div><h2>La física, en tus manos.</h2><p>Calcula magnitudes físicas, explora sus fórmulas y convierte unidades. Introduce los datos y deja que FísicaLab haga las operaciones por ti.</p></div>
+ <div class="hero-side"><small>UNIDADES DEL SISTEMA INTERNACIONAL</small><div class="metric">7 magnitudes</div><small>Calculadoras prácticas + conversor de unidades + historial de resultados.</small></div>
+</section>
+<div class="layout">
+ <nav class="sidebar">
+  <div class="nav-label">CALCULADORAS</div>
+  <button class="nav-btn active" data-calc="velocidad"><span class="nav-icon">🏃</span><span>Velocidad</span></button>
+  <button class="nav-btn" data-calc="aceleracion"><span class="nav-icon">🚀</span><span>Aceleración</span></button>
+  <button class="nav-btn" data-calc="fuerza"><span class="nav-icon">💪</span><span>Fuerza</span></button>
+  <button class="nav-btn" data-calc="densidad"><span class="nav-icon">🧊</span><span>Densidad</span></button>
+  <button class="nav-btn" data-calc="presion"><span class="nav-icon">🌡️</span><span>Presión</span></button>
+  <button class="nav-btn" data-calc="trabajo"><span class="nav-icon">⚙️</span><span>Trabajo</span></button>
+  <button class="nav-btn" data-calc="potencia"><span class="nav-icon">⚡</span><span>Potencia</span></button>
+  <div class="nav-label">HERRAMIENTAS</div>
+  <button class="nav-btn" data-calc="convertidor"><span class="nav-icon">⇄</span><span>Conversor</span></button>
+ </nav>
+ <main class="workspace">
+  <section id="calculator" class="calc-panel">
+   <div class="work-head"><div><h3 id="calcTitle">Velocidad media</h3><p id="calcDesc">Calcula qué tan rápido cambia de posición un objeto.</p></div><span class="tag" id="calcTag">CINEMÁTICA</span></div>
+   <div id="fields" class="calc-grid"></div>
+   <div class="actions"><button class="primary" id="calculate">Calcular resultado ↗</button><button class="secondary" id="reset">Limpiar</button></div>
+   <div class="result" id="result"><div class="result-label">Resultado calculado</div><div class="result-value" id="resultValue">—</div><div class="result-detail" id="resultDetail"></div><div class="formula" id="formula"></div></div>
+   <div class="info-row"><div class="info-card"><b>💡 ¿Qué estás calculando?</b><span id="meaning">La velocidad media relaciona el desplazamiento con el tiempo empleado.</span></div><div class="info-card"><b>📐 Unidad en el SI</b><span id="siUnit">metros por segundo (m/s)</span></div></div>
+   <p class="hint">Consejo: usa punto para los decimales. Los resultados se calculan con unidades del Sistema Internacional.</p>
+  </section>
+  <section id="converter" class="converter">
+   <div class="work-head"><div><h3>Conversor de unidades</h3><p>Convierte valores entre unidades comunes de física.</p></div><span class="tag">CONVERSIONES</span></div>
+   <div class="field"><label>Magnitud física</label><select id="convType" style="width:100%"><option value="length">Longitud</option><option value="mass">Masa</option><option value="time">Tiempo</option><option value="speed">Velocidad</option><option value="volume">Volumen</option><option value="force">Fuerza</option><option value="pressure">Presión</option><option value="energy">Energía</option><option value="power">Potencia</option></select></div>
+   <div class="convert-row"><input id="convValue" type="number" value="1" step="any" aria-label="Valor a convertir"><select id="fromUnit"></select></div>
+   <div style="text-align:center;color:var(--cyan);font-size:22px">↓</div>
+   <div class="convert-row"><div class="field" style="display:flex;align-items:center;color:var(--muted)">Resultado de conversión</div><select id="toUnit"></select></div>
+   <div class="convert-output"><small>VALOR CONVERTIDO</small><div id="convResult">100 cm</div></div>
+   <p class="hint">Las conversiones se realizan mediante factores exactos o convencionales respecto a la unidad base de cada magnitud.</p>
+  </section>
+  <section class="history"><div class="history-head"><h4>🕘 Historial de cálculos</h4><button class="secondary" id="clearHistory" style="padding:6px 10px;font-size:11px">Borrar historial</button></div><div class="history-list" id="history"><div class="hint">Tus resultados aparecerán aquí.</div></div></section>
+ </main>
+</div>
+<footer>FísicaLab · Herramienta educativa · Verifica siempre las unidades y el planteamiento del problema.</footer>
+</div>
+<script>
+const configs={
+ velocidad:{title:"Velocidad media",desc:"Calcula qué tan rápido cambia de posición un objeto.",tag:"CINEMÁTICA",meaning:"La velocidad media relaciona el desplazamiento con el tiempo empleado.",unit:"metros por segundo (m/s)",formula:"v = Δx / Δt",vars:[["distance","Desplazamiento (Δx)","m","Ej. 100"],["time","Tiempo (Δt)","s","Ej. 20"]],calc:v=>v.distance/v.time,out:"m/s",detail:"La velocidad media es el desplazamiento dividido entre el tiempo."},
+ aceleracion:{title:"Aceleración media",desc:"Determina cuánto cambia la velocidad en cierto tiempo.",tag:"CINEMÁTICA",meaning:"La aceleración mide el cambio de velocidad por unidad de tiempo.",unit:"metros por segundo al cuadrado (m/s²)",formula:"a = (v − v₀) / t",vars:[["vf","Velocidad final (v)","m/s","Ej. 30"],["vi","Velocidad inicial (v₀)","m/s","Ej. 10"],["time","Tiempo (t)","s","Ej. 5"]],calc:v=>(v.vf-v.vi)/v.time,out:"m/s²",detail:"Un valor positivo indica aumento de velocidad en el sentido elegido."},
+ fuerza:{title:"Fuerza neta",desc:"Aplica la segunda ley de Newton para calcular la fuerza.",tag:"DINÁMICA",meaning:"La fuerza neta es el producto de la masa por la aceleración.",unit:"newton (N)",formula:"F = m · a",vars:[["mass","Masa (m)","kg","Ej. 10"],["acc","Aceleración (a)","m/s²","Ej. 2"]],calc:v=>v.mass*v.acc,out:"N",detail:"Un newton equivale a un kg·m/s²."},
+ densidad:{title:"Densidad",desc:"Calcula cuánta masa hay contenida en un volumen.",tag:"MATERIA",meaning:"La densidad expresa la masa por unidad de volumen.",unit:"kilogramos por metro cúbico (kg/m³)",formula:"ρ = m / V",vars:[["mass","Masa (m)","kg","Ej. 5"],["volume","Volumen (V)","m³","Ej. 0.002"]],calc:v=>v.mass/v.volume,out:"kg/m³",detail:"Una densidad mayor significa más masa en el mismo volumen."},
+ presion:{title:"Presión",desc:"Calcula la fuerza aplicada sobre una superficie.",tag:"FLUIDOS Y SÓLIDOS",meaning:"La presión es la fuerza perpendicular distribuida sobre un área.",unit:"pascal (Pa)",formula:"P = F / A",vars:[["force","Fuerza (F)","N","Ej. 100"],["area","Área (A)","m²","Ej. 2"]],calc:v=>v.force/v.area,out:"Pa",detail:"Un pascal equivale a un newton por metro cuadrado."},
+ trabajo:{title:"Trabajo mecánico",desc:"Calcula la energía transferida por una fuerza constante.",tag:"ENERGÍA",meaning:"Si la fuerza y el desplazamiento tienen la misma dirección, el trabajo es su producto.",unit:"joule (J)",formula:"W = F · d",vars:[["force","Fuerza (F)","N","Ej. 20"],["distance","Desplazamiento (d)","m","Ej. 5"]],calc:v=>v.force*v.distance,out:"J",detail:"Si fuerza y desplazamiento forman un ángulo, se usa W = F·d·cos(θ)."},
+ potencia:{title:"Potencia mecánica",desc:"Calcula qué tan rápido se realiza un trabajo.",tag:"ENERGÍA",meaning:"La potencia es el trabajo realizado dividido entre el tiempo.",unit:"watt (W)",formula:"P = W / t",vars:[["work","Trabajo (W)","J","Ej. 500"],["time","Tiempo (t)","s","Ej. 10"]],calc:v=>v.work/v.time,out:"W",detail:"Un watt equivale a un joule por segundo."}
+};
+let current="velocidad",history=[];
+const $=id=>document.getElementById(id);
+function renderCalc(key){current=key;const c=configs[key];$("calculator").classList.remove("hidden");$("converter").classList.remove("active");$("calcTitle").textContent=c.title;$("calcDesc").textContent=c.desc;$("calcTag").textContent=c.tag;$("meaning").textContent=c.meaning;$("siUnit").textContent=c.unit;$("fields").innerHTML=c.vars.map(([id,label,unit,ph])=>`<div class="field"><label for="${id}">${label}</label><div class="input-row"><input id="${id}" type="number" step="any" placeholder="${ph}" autocomplete="off"><select disabled aria-label="Unidad"><option>${unit}</option></select></div></div>`).join("");$("formula").innerHTML=`Fórmula: <strong>${c.formula}</strong>`;$("result").classList.remove("show")}
+document.querySelectorAll(".nav-btn").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));btn.classList.add("active");if(btn.dataset.calc==="convertidor"){$("calculator").classList.add("hidden");$("converter").classList.add("active")}else renderCalc(btn.dataset.calc)}));
+function fmt(n){return Number(n).toLocaleString("es-MX",{maximumFractionDigits:8})}
+$("calculate").addEventListener("click",()=>{const c=configs[current],v={};for(const [id,label] of c.vars){const x=$(id).value;if(x.trim()===""||!Number.isFinite(Number(x))){$(id).focus();alert("Completa todos los campos con valores numéricos.");return}v[id]=Number(x)}if(c.vars.some(([id])=>v[id]===0)&&["time","volume","area"].some(k=>v[k]===0)){alert("El divisor no puede ser cero.");return}const n=c.calc(v);if(!Number.isFinite(n)){alert("No se puede realizar esta operación con esos valores.");return}$("resultValue").textContent=fmt(n)+" "+c.out;$("resultDetail").textContent=c.detail;$("formula").innerHTML=`Fórmula: <strong>${c.formula}</strong> · Sustitución: ${Object.values(v).map(fmt).join(" · ")} → <strong>${fmt(n)} ${c.out}</strong>`;$("result").classList.add("show");addHistory(c.title,fmt(n)+" "+c.out)});
+$("reset").addEventListener("click",()=>{document.querySelectorAll("#fields input").forEach(i=>i.value="");$("result").classList.remove("show")});
+function addHistory(a,b){history.unshift([a,b]);history=history.slice(0,8);$("history").innerHTML=history.map(([x,y])=>`<div class="history-item"><span>${x}</span><span>${y}</span></div>`).join("")}
+$("clearHistory").addEventListener("click",()=>{history=[];$("history").innerHTML='<div class="hint">Tus resultados aparecerán aquí.</div>'});
+const units={
+length:{m:1,km:1000,cm:.01,mm:.001,mi:1609.344,ft:.3048,in:.0254},
+mass:{kg:1,g:.001,mg:.000001,t:1000,lb:.45359237},
+time:{s:1,min:60,h:3600,ms:.001,day:86400},
+speed:{"m/s":1,"km/h":1/3.6,"cm/s":.01,mph:.44704},
+volume:{"m³":1,L:.001,mL:.000001,"cm³":.000001},
+force:{N:1,kN:1000,dyn:.00001,lbf:4.448221615},
+pressure:{Pa:1,kPa:1000,bar:100000,atm:101325,mmHg:133.322387},
+energy:{J:1,kJ:1000,cal:4.184,kcal:4184,kWh:3600000,eV:1.602176634e-19},
+power:{W:1,kW:1000,MW:1000000,hp:745.699872}
+};
+const names={length:"Longitud",mass:"Masa",time:"Tiempo",speed:"Velocidad",volume:"Volumen",force:"Fuerza",pressure:"Presión",energy:"Energía",power:"Potencia"};
+function fillUnits(){const type=$("convType").value,opts=Object.keys(units[type]);$("fromUnit").innerHTML=opts.map(u=>`<option>${u}</option>`).join("");$("toUnit").innerHTML=opts.map(u=>`<option>${u}</option>`).join("");$("toUnit").selectedIndex=Math.min(1,opts.length-1);convert()}
+function convert(){const type=$("convType").value,val=Number($("convValue").value),from=$("fromUnit").value,to=$("toUnit").value;if($("convValue").value.trim()===""||!Number.isFinite(val)){$("convResult").textContent="Introduce un valor";return}const result=val*units[type][from]/units[type][to];$("convResult").textContent=fmt(result)+" "+to}
+$("convType").addEventListener("change",fillUnits);["convValue","fromUnit","toUnit"].forEach(id=>$(id).addEventListener("input",convert));$("fromUnit").addEventListener("change",convert);$("toUnit").addEventListener("change",convert);
+renderCalc("velocidad");fillUnits();
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .catch(error => console.error("No se pudo registrar el service worker:", error));
+  });
+}
+</script>
+
+</body></html>
